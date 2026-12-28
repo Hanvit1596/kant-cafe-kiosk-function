@@ -10,7 +10,7 @@ menus = [
 ]
 
 cart = []
-
+flag = True
 # ===== 함수 만드는 곳 =====
 # 아래 키오스크 코드를 보고 함수로 만들어 보세요. 매개변수와 return은 직접 정합니다.
 
@@ -21,9 +21,35 @@ def print_menu():
         print(f"{menu['id']}. {menu['name']} - {menu['price']}원")
     print("0. 결제하기")
 # TODO 2. find_menu : 번호에 맞는 메뉴를 찾는다
-
+def find_menu():
+        global selected
+        selected = None
+        global choice
+        choice = int(input("메뉴 번호: "))
+        if choice == 0:
+            global flag 
+            flag = False
+            return 
+    
+        for menu in menus:
+            if menu["id"] == choice:
+                selected = menu
+                break
+    
+        if selected is None:
+            print("없는 메뉴입니다. 다시 선택해주세요.")
+            return
 # TODO 3. add_to_cart : 고른 메뉴를 장바구니에 담는다
-
+def add_to_cart():
+    if choice == 0:
+        return
+    global count
+    count = int(input("수량: "))
+    if count < 1:
+        print("수량은 1개 이상이어야 합니다.")
+        return
+    
+    cart.append({"name": selected["name"], "price": selected["price"], "count": count})
 # TODO 4. calc_total : 장바구니의 합계를 구한다
 
 # TODO 5. print_receipt : 영수증을 출력한다
@@ -35,28 +61,13 @@ def print_menu():
 print_menu()
 
 
+while flag:
+    
+    find_menu()
 
-while True:
-    choice = int(input("메뉴 번호: "))
-    if choice == 0:
-        break
+    add_to_cart()
 
-    selected = None
-    for menu in menus:
-        if menu["id"] == choice:
-            selected = menu
-            break
-
-    if selected is None:
-        print("없는 메뉴입니다. 다시 선택해주세요.")
-        continue
-
-    count = int(input("수량: "))
-    if count < 1:
-        print("수량은 1개 이상이어야 합니다.")
-        continue
-
-    cart.append({"name": selected["name"], "price": selected["price"], "count": count})
+   
 
 if len(cart) == 0:
     print("주문 내역이 없습니다.")
