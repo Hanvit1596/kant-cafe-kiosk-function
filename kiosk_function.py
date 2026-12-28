@@ -43,6 +43,8 @@ def find_menu():
 def add_to_cart():
     if choice == 0:
         return
+    if selected is None:
+        return
     global count
     count = int(input("수량: "))
     if count < 1:
@@ -51,7 +53,7 @@ def add_to_cart():
     
     cart.append({"name": selected["name"], "price": selected["price"], "count": count})
 # TODO 4. calc_total : 장바구니의 합계를 구한다
-
+#def calc_total():
 # TODO 5. print_receipt : 영수증을 출력한다
 
 
